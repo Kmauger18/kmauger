@@ -2,6 +2,8 @@
 // et fiche d'un projet (projets/<catégorie>/<projet>/). cms.js remplace ces données par celles de la base.
 
 const IMG = 'assets/img/projets/';
+// APK hébergés sur le site lui-même (même adresse que les pages : téléchargement direct et fiable)
+export const TELECHARGEMENTS = 'assets/telechargements/';
 export const CATEGORIES_ORIGINE = [
   { id: 'sites', titre: 'Sites web', description: 'Design, développement et expériences web.', image: IMG + 'cat-sites.webp', visible: true, ordre: 1 },
   { id: 'applications', titre: 'Applications', description: 'Outils numériques et interfaces utiles.', image: IMG + 'cat-applications.webp', visible: true, ordre: 2 },
@@ -44,8 +46,17 @@ export const REALISATIONS_ORIGINE = [
     points: 'Menus de la semaine composés selon le budget\nListe de courses chiffrée et classée par rayon\nPrix réels relevés en magasin (Open Prices) et prix moyens INSEE\nPlus de 1 300 recettes, dont des petits-déjeuners et des plats végétariens\nRecherche et création de recettes\nSur le web avec un compte synchronisé, ou en appli Android',
     plateforme: 'Web et Android', technologies: 'HTML, CSS, JavaScript, Firebase, Capacitor',
     lien: 'https://kmauger18.github.io/mijote/', libelleLien: 'Ouvrir Mijote (web)',
-    lien2: 'https://github.com/Kmauger18/mijote/releases/latest/download/Mijote.apk', libelleLien2: 'Télécharger l’APK Android',
+    lien2: TELECHARGEMENTS + 'Mijote.apk', libelleLien2: 'Télécharger l’APK Android',
     image: IMG + 'mijote-cover.jpg', captures: [IMG + 'mijote-1.jpg', IMG + 'mijote-2.jpg', IMG + 'mijote-3.jpg', IMG + 'mijote-4.jpg', IMG + 'mijote-5.jpg'], visible: true, ordre: 1,
+  },
+  {
+    titre: 'MARGE', categorie: 'applications', statut: 'en-ligne', annee: '2026',
+    accroche: 'Ton argent, ta liberté : le budget du mois en un coup d’œil, sans compte bancaire connecté ni publicité.',
+    description: 'MARGE répond à une seule question : combien il me reste ce mois-ci ? On note ses dépenses et ses revenus en quelques secondes avec un pavé numérique, et l’appli calcule le solde, ce qu’il reste à vivre jusqu’à la fin du mois et le montant disponible par jour.\n\nLes enveloppes préviennent avant qu’une catégorie ne déborde, les opérations récurrentes (loyer, salaire, abonnements) s’ajoutent toutes seules chaque mois, et les analyses montrent où part l’argent et comment il évolue sur six mois. Tout reste sur le téléphone : aucun compte, aucune connexion bancaire, aucune publicité.',
+    points: 'Solde, reste à vivre et budget par jour jusqu’à la fin du mois\nEnveloppes par catégorie avec alertes avant le dépassement\nOpérations récurrentes ajoutées automatiquement chaque mois\nAnalyses : répartition par catégorie et évolution sur 6 mois\nCatégories personnalisées, recherche et filtres\nExport CSV pour Excel et sauvegarde complète en un fichier\n100 % hors ligne : aucune donnée ne quitte le téléphone',
+    plateforme: 'Android', technologies: 'HTML, CSS, JavaScript, IndexedDB, Capacitor',
+    lien: TELECHARGEMENTS + 'MARGE.apk', libelleLien: 'Télécharger l’APK Android',
+    image: IMG + 'marge-cover.jpg', captures: [IMG + 'marge-1.jpg', IMG + 'marge-2.jpg', IMG + 'marge-3.jpg', IMG + 'marge-4.jpg', IMG + 'marge-5.jpg'], visible: true, ordre: 2,
   },
   {
     titre: 'PitWall', categorie: 'applications', statut: 'beta', annee: '2026',
@@ -54,7 +65,7 @@ export const REALISATIONS_ORIGINE = [
     points: 'Gran Turismo 7 et Sport (PS5 et PS4), F1 23 à 25, Forza, DiRT Rally\n14 types de widgets et une centaine de données\nWidgets illimités, superposables et redimensionnables\nPlusieurs pages à faire défiler en course\nExport et import des dashboards en fichier\nDiagnostic qui explique ce qui bloque la connexion',
     plateforme: 'Android', technologies: 'Flutter, Dart',
     lien: 'https://studio-prism.com/telechargements/PitWall.apk', libelleLien: 'Télécharger l’APK',
-    image: IMG + 'pitwall-cover.jpg', captures: [IMG + 'pitwall-1.jpg', IMG + 'pitwall-2.jpg', IMG + 'pitwall-3.jpg', IMG + 'pitwall-4.jpg', IMG + 'pitwall-5.jpg', IMG + 'pitwall-6.jpg'], visible: true, ordre: 2,
+    image: IMG + 'pitwall-cover.jpg', captures: [IMG + 'pitwall-1.jpg', IMG + 'pitwall-2.jpg', IMG + 'pitwall-3.jpg', IMG + 'pitwall-4.jpg', IMG + 'pitwall-5.jpg', IMG + 'pitwall-6.jpg'], visible: true, ordre: 3,
   },
   {
     titre: 'Clé de 12', categorie: 'applications', statut: 'prive', annee: '2026',
@@ -63,7 +74,7 @@ export const REALISATIONS_ORIGINE = [
     points: 'Clients, véhicules et interventions\nRecherche avancée et filtres combinables\nRappels d’entretien automatiques, au mois ou au kilomètre\nRendez-vous synchronisés avec Google Agenda\nNotifications sur le téléphone\nSauvegarde et restauration complètes',
     plateforme: 'Android', technologies: 'HTML, JavaScript, Android',
     lien: '', libelleLien: '',
-    image: IMG + 'cle12-cover.jpg', captures: [IMG + 'cle12-1.jpg', IMG + 'cle12-2.jpg', IMG + 'cle12-3.jpg'], visible: true, ordre: 3,
+    image: IMG + 'cle12-cover.jpg', captures: [IMG + 'cle12-1.jpg', IMG + 'cle12-2.jpg', IMG + 'cle12-3.jpg'], visible: true, ordre: 4,
   },
 ];
 
@@ -72,7 +83,7 @@ export const STATUTS_PROJET = { 'en-ligne': 'En ligne', beta: 'Bêta', dev: 'En 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = t => esc(t).replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 const para = t => String(t || '').split(/\n{2,}/).filter(p => p.trim()).map(p => `<p>${fmt(p)}</p>`).join('');
-const lienSur = u => /^https?:\/\//i.test(u || '') ? u : '';
+const lienSur = u => /^(https?:\/\/|assets\/telechargements\/)/i.test(u || '') ? u : '';
 export const slug = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 let categories = [], realisations = [];
@@ -85,17 +96,27 @@ preparer(CATEGORIES_ORIGINE, REALISATIONS_ORIGINE);
 // ---------------------------------------------------------------- Nouveautés pas encore dans la base
 // Tant que l'espace de gestion n'a pas écrit la mise à jour v4 dans la base (contenu/liens.majContenu < 4),
 // le site affiche quand même Scriptorium et les liens de Mijote. Ensuite, seule la base fait foi.
+// Liens morts remplacés partout (base comprise) : l'APK de Mijote n'a jamais été publié sur GitHub.
+const LIENS_CORRIGES = {
+  'https://github.com/Kmauger18/mijote/releases/latest/download/Mijote.apk': TELECHARGEMENTS + 'Mijote.apk',
+};
+const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const origine = t => REALISATIONS_ORIGINE.find(x => norm(x.titre) === norm(t));
+// Ajoute à la suite d'une catégorie un projet d'origine absent de la base
+function ajouterOrigine(cats, out, titre) {
+  const o = origine(titre);
+  if (!o || out.some(x => norm(x.titre) === norm(titre))) return;
+  const catOrigine = CATEGORIES_ORIGINE.find(c => c.id === o.categorie);
+  const cat = cats.find(c => norm(c.titre) === norm(catOrigine?.titre));
+  if (cat) out.push({ ...o, id: 'origine-' + slug(titre), categorie: cat.id, ordre: Math.max(0, ...out.filter(x => x.categorie === cat.id).map(x => Number(x.ordre) || 0)) + 1 });
+}
 export function completerProjets(cats, reals, majContenu = 0) {
-  if ((Number(majContenu) || 0) >= 4) return reals;
-  const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const origine = t => REALISATIONS_ORIGINE.find(x => norm(x.titre) === norm(t));
   const out = reals.map(x => ({ ...x }));
-  const sc = origine('Scriptorium');
-  if (sc && !out.some(x => norm(x.titre) === 'scriptorium')) {
-    const catOrigine = CATEGORIES_ORIGINE.find(c => c.id === sc.categorie);
-    const cat = cats.find(c => norm(c.titre) === norm(catOrigine?.titre));
-    if (cat) out.push({ ...sc, id: 'origine-scriptorium', categorie: cat.id, ordre: Math.max(0, ...out.filter(x => x.categorie === cat.id).map(x => Number(x.ordre) || 0)) + 1 });
-  }
+  for (const x of out) for (const k of ['lien', 'lien2']) if (LIENS_CORRIGES[x[k]]) x[k] = LIENS_CORRIGES[x[k]];
+  // MARGE : affiché tant que l'espace de gestion ne l'a pas enregistré dans la base
+  ajouterOrigine(cats, out, 'MARGE');
+  if ((Number(majContenu) || 0) >= 4) return out.sort((a, b) => (Number(a.ordre) || 0) - (Number(b.ordre) || 0));
+  ajouterOrigine(cats, out, 'Scriptorium');
   const mij = origine('Mijote'), x = out.find(r => norm(r.titre) === 'mijote');
   if (mij && x) {
     if (!x.lien) Object.assign(x, { lien: mij.lien, libelleLien: mij.libelleLien });
@@ -167,6 +188,7 @@ function rendreProjet() {
   document.title = r.titre + ' — KMAUGER.';
   const lien = lienSur(r.lien), lien2 = lienSur(r.lien2);
   const estApk = u => /\.apk(\?|$)/i.test(u);
+  const dl = u => estApk(u) ? (u.startsWith(TELECHARGEMENTS) ? ` download="${esc(u.split('/').pop())}"` : '') + ' type="application/vnd.android.package-archive"' : ' target="_blank" rel="noopener"';
   const captures = (r.captures || []).filter(Boolean);
   const points = String(r.points || '').split('\n').map(s => s.trim()).filter(Boolean);
   const infos = [['Catégorie', c?.titre], ['Plateforme', r.plateforme], ['Technologies', r.technologies], ['Année', r.annee], ['Statut', STATUTS_PROJET[r.statut]]].filter(([, v]) => v);
@@ -181,8 +203,8 @@ function rendreProjet() {
           ${STATUTS_PROJET[r.statut] ? `<span class="pill ${r.statut === 'en-ligne' ? 'disponible' : ''}">${STATUTS_PROJET[r.statut]}</span>` : ''}
           ${r.accroche ? `<p class="project-hook">${fmt(r.accroche)}</p>` : ''}
           ${lien || lien2 ? `<div class="project-liens">
-            ${lien ? `<a class="btn btn-solid" href="${esc(lien)}"${estApk(lien) ? ' download' : ' target="_blank" rel="noopener"'}>${esc(r.libelleLien || 'Voir le projet')} <span>${estApk(lien) ? '↓' : '↗'}</span></a>` : ''}
-            ${lien2 ? `<a class="btn" href="${esc(lien2)}"${estApk(lien2) ? ' download' : ' target="_blank" rel="noopener"'}>${esc(r.libelleLien2 || 'Voir aussi')} <span>${estApk(lien2) ? '↓' : '↗'}</span></a>` : ''}
+            ${lien ? `<a class="btn btn-solid" href="${esc(lien)}"${dl(lien)}>${esc(r.libelleLien || 'Voir le projet')} <span>${estApk(lien) ? '↓' : '↗'}</span></a>` : ''}
+            ${lien2 ? `<a class="btn" href="${esc(lien2)}"${dl(lien2)}>${esc(r.libelleLien2 || 'Voir aussi')} <span>${estApk(lien2) ? '↓' : '↗'}</span></a>` : ''}
           </div>` : ''}
         </div>
       </div>

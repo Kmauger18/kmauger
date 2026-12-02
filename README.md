@@ -20,6 +20,7 @@ assets/css/style.css    Styles
 assets/js/main.js       Navigation, menu mobile, filtres et visionneuse de la galerie
 assets/js/cms.js        Chargement du contenu géré
 assets/img/             Logo, favicon, icône Apple
+assets/telechargements/ APK Android téléchargeables depuis le site (MARGE, Mijote)
 .nojekyll               Sert les fichiers tels quels sur GitHub Pages
 ```
 
@@ -55,3 +56,9 @@ Tester en local : `node outils/generer.mjs --sortie _site` puis servir le dossie
 C'est tout : la publication suivante utilise automatiquement `https://kmauger.com/` dans les liens
 canoniques, le sitemap et les images de partage, et les anciennes adresses `kmauger18.github.io/kmauger/…`
 redirigent vers le domaine.
+
+## Mettre à jour un APK
+
+Remplacer le fichier dans `assets/telechargements/` en gardant le même nom (`MARGE.apk`, `Mijote.apk`),
+puis changer le numéro `?v=` dans `outils/modele.html`, `assets/js/cms.js` et `assets/js/enrichi.js` si du code a changé.
+Dans l'espace de gestion, le lien d'un APK hébergé ici s'écrit `assets/telechargements/<fichier>.apk`.
