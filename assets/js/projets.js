@@ -70,11 +70,11 @@ export const REALISATIONS_ORIGINE = [
   {
     titre: 'Clé de 12', categorie: 'applications', statut: 'prive', annee: '2026',
     accroche: 'L’appli d’un atelier mécanique : clients, véhicules, interventions et rappels d’entretien.',
-    description: 'Née d’un simple classeur de suivi d’atelier, Clé de 12 rassemble tout le quotidien d’un garage dans le téléphone : fiches clients et véhicules, interventions à plusieurs prestations, tableau de bord du chiffre d’affaires et des pièces.\n\nL’appli calcule seule les prochains entretiens (vidange, révision, distribution, freins) d’après l’historique et le kilométrage, envoie des notifications et synchronise ses rendez-vous avec Google Agenda. Les données restent sur le téléphone, avec une sauvegarde complète en un fichier.',
-    points: 'Clients, véhicules et interventions\nRecherche avancée et filtres combinables\nRappels d’entretien automatiques, au mois ou au kilomètre\nRendez-vous synchronisés avec Google Agenda\nNotifications sur le téléphone\nSauvegarde et restauration complètes',
+    description: 'Née d’un simple classeur de suivi d’atelier, Clé de 12 rassemble tout le quotidien d’un garage dans le téléphone : fiches clients et véhicules, interventions à plusieurs prestations, tableau de bord du chiffre d’affaires et des pièces, et un historique complet de l’activité, mois par mois ou sur la période de son choix.\n\nL’appli calcule seule les prochains entretiens (vidange, révision, distribution, freins) d’après l’historique et le kilométrage, envoie des notifications et synchronise ses rendez-vous avec Google Agenda. Les données restent sur le téléphone, avec une sauvegarde complète en un fichier.',
+    points: 'Clients, véhicules et interventions\nHistorique de l’activité par mois ou par période\nRecherche avancée et filtres combinables\nRappels d’entretien automatiques, au mois ou au kilomètre\nRendez-vous synchronisés avec Google Agenda\nNotifications sur le téléphone\nSauvegarde et restauration complètes',
     plateforme: 'Android', technologies: 'HTML, JavaScript, Android',
     lien: '', libelleLien: '',
-    image: IMG + 'cle12-cover.jpg', captures: [IMG + 'cle12-1.jpg', IMG + 'cle12-2.jpg', IMG + 'cle12-3.jpg'], visible: true, ordre: 4,
+    image: IMG + 'cle12-cover.jpg', captures: [IMG + 'cle12-1.jpg', IMG + 'cle12-2.jpg', IMG + 'cle12-3.jpg', IMG + 'cle12-4.jpg'], visible: true, ordre: 4,
   },
 ];
 
@@ -113,6 +113,14 @@ function ajouterOrigine(cats, out, titre) {
 export function completerProjets(cats, reals, majContenu = 0) {
   const out = reals.map(x => ({ ...x }));
   for (const x of out) for (const k of ['lien', 'lien2']) if (LIENS_CORRIGES[x[k]]) x[k] = LIENS_CORRIGES[x[k]];
+  // Clé de 12 (v1.6) : historique de l'activité et 4e capture, ajoutés tant que la base ne les a pas
+  const cle = out.find(r => norm(r.titre) === 'cle de 12'), cleO = origine('Clé de 12');
+  if (cle && cleO) {
+    const caps = Array.isArray(cle.captures) ? cle.captures.slice() : [];
+    if (caps.length && !caps.some(u => /cle12-4\.jpg/.test(u))) cle.captures = [...caps, caps[0].replace(/cle12-\d\.jpg/, 'cle12-4.jpg')];
+    if (cle.points && !/historique/i.test(cle.points)) cle.points = cle.points.replace(/^([^\n]*\n?)/, '$1Historique de l’activité par mois ou par période\n').replace(/\n\n/g, '\n');
+    if (cle.description && !/historique complet/i.test(cle.description)) cle.description = cle.description.replace('tableau de bord du chiffre d’affaires et des pièces.', 'tableau de bord du chiffre d’affaires et des pièces, et un historique complet de l’activité, mois par mois ou sur la période de son choix.');
+  }
   // MARGE : affiché tant que l'espace de gestion ne l'a pas enregistré dans la base
   ajouterOrigine(cats, out, 'MARGE');
   if ((Number(majContenu) || 0) >= 4) return out.sort((a, b) => (Number(a.ordre) || 0) - (Number(b.ordre) || 0));
