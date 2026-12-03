@@ -17,6 +17,8 @@ const arg = (nom, defaut) => { const i = process.argv.indexOf('--' + nom); retur
 const SORTIE = path.resolve(RACINE, arg('sortie', '_site'));
 let URL_SITE = arg('url', process.env.SITE_URL || 'https://kmauger18.github.io/kmauger/');
 if (!URL_SITE.endsWith('/')) URL_SITE += '/';
+// GitHub Pages sert tout en HTTPS : les liens publiés le sont aussi (même avant l'activation du certificat)
+URL_SITE = URL_SITE.replace(/^http:\/\//, 'https://');
 const PROJET_FIREBASE = 'kmauger-de247';
 
 const { LIVRES_ORIGINE, slug } = await import(path.join(RACINE, 'assets/js/livres.js'));
