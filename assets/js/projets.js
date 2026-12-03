@@ -35,8 +35,8 @@ export const REALISATIONS_ORIGINE = [
     description: 'Scriptorium est un atelier d’écriture qui tient dans le navigateur. On y écrit des romans SMS en bulles, comme sur un téléphone, mais aussi des journaux manuscrits, des livres ensorcelés, des dossiers d’enquête, des labyrinthes à renvois, des palimpsestes, des calligrammes ou des partitions.\n\nL’atelier s’occupe de la mise en page : prêt pour l’impression Amazon KDP, en PDF, en EPUB et même en vidéo MP4. Un roman SMS peut aussi s’écrire comme un script, ligne par ligne, et un guide complet explique toute la syntaxe. Gratuit, sans compte : les livres restent sur l’appareil.',
     points: 'Dix types de livres, du roman SMS au livre anaglyphe\nÉcriture bulle par bulle ou par script\nMise en page Amazon KDP, PDF, EPUB et vidéo MP4\nGuide de l’atelier et prompt prêt pour l’IA\nInstallable comme une application, fonctionne hors ligne\nGratuit, sans compte, les livres restent sur l’appareil',
     plateforme: 'Site web (installable)', technologies: 'HTML, CSS, JavaScript, IndexedDB, PWA',
-    lien: 'https://kmauger18.github.io/Scriptorium/', libelleLien: 'Voir le site',
-    lien2: 'https://kmauger18.github.io/Scriptorium/app/', libelleLien2: 'Ouvrir l’atelier',
+    lien: 'https://scriptorium.kmauger.com/', libelleLien: 'Voir le site',
+    lien2: 'https://scriptorium.kmauger.com/app/', libelleLien2: 'Ouvrir l’atelier',
     image: IMG + 'scriptorium-cover.jpg', captures: [IMG + 'scriptorium-1.jpg', IMG + 'scriptorium-2.jpg', IMG + 'scriptorium-3.jpg', IMG + 'scriptorium-4.jpg'], visible: true, ordre: 3,
   },
   {
@@ -45,7 +45,7 @@ export const REALISATIONS_ORIGINE = [
     description: 'Mijote planifie les repas sur un calendrier selon le foyer, le régime, les goûts et le budget, puis prépare la liste de courses en mettant chaque article dans le magasin où il est le moins cher.\n\nLes prix viennent de relevés réels en magasin, avec la photo du paquet exact. 2 660 recettes détaillées pas à pas, un mode cuisine avec minuteurs, un frigo anti-gaspi et des foyers partagés par code pour cuisiner à plusieurs.',
     points: 'Repas planifiés sur un calendrier, menus d’événements (anniversaire, Noël, brunch…)\nListe de courses chiffrée, comparée entre plusieurs magasins\nPrix réels relevés en magasin (Open Prices), avec la photo du paquet exact\n2 660 recettes rédigées pas à pas, mode cuisine avec minuteurs\nFrigo anti-gaspi : recettes avec ce qu’il reste, en texte ou en photo\nFoyers partagés par code : mêmes repas et même liste à plusieurs',
     plateforme: 'Web et Android', technologies: 'HTML, CSS, JavaScript, Firebase, Capacitor',
-    lien: 'https://kmauger18.github.io/mijote/', libelleLien: 'Ouvrir Mijote (web)',
+    lien: 'https://mijote.kmauger.com/', libelleLien: 'Ouvrir Mijote (web)',
     lien2: TELECHARGEMENTS + 'Mijote.apk', libelleLien2: 'Télécharger l’APK Android',
     image: IMG + 'mijote-cover.jpg', captures: [IMG + 'mijote-1.jpg', IMG + 'mijote-2.jpg', IMG + 'mijote-3.jpg', IMG + 'mijote-4.jpg', IMG + 'mijote-5.jpg'], visible: true, ordre: 1,
   },
@@ -113,6 +113,9 @@ function ajouterOrigine(cats, out, titre) {
 export function completerProjets(cats, reals, majContenu = 0) {
   const out = reals.map(x => ({ ...x }));
   for (const x of out) for (const k of ['lien', 'lien2']) if (LIENS_CORRIGES[x[k]]) x[k] = LIENS_CORRIGES[x[k]];
+  // Sous-domaines : les anciennes adresses github.io encore en base pointent vers *.kmauger.com
+  const SOUS_DOMAINES = [['https://kmauger18.github.io/mijote/', 'https://mijote.kmauger.com/'], ['https://kmauger18.github.io/Scriptorium/', 'https://scriptorium.kmauger.com/']];
+  for (const x of out) for (const k of ['lien', 'lien2']) for (const [a, b] of SOUS_DOMAINES) if (typeof x[k] === 'string' && x[k].startsWith(a)) x[k] = b + x[k].slice(a.length);
   // Clé de 12 (v1.6) : historique de l'activité et 4e capture, ajoutés tant que la base ne les a pas
   const cle = out.find(r => norm(r.titre) === 'cle de 12'), cleO = origine('Clé de 12');
   if (cle && cleO) {
