@@ -1,8 +1,8 @@
 // Blocs calculés à partir des données du site : à la une, chiffres, derniers projets,
 // technologies, thèmes photo, univers. Ils se mettent à jour quand la base est chargée.
-import { livresCourants, STATUTS_LIVRE } from './livres.js?v=202612021835';
-import { albumsCourants, photosCourantes } from './albums.js?v=202612021835';
-import { projetsCourants, carteProjet, STATUTS, lienProjet } from './projets.js?v=202612021835';
+import { livresCourants, STATUTS_LIVRE } from './livres.js?v=202612030950';
+import { albumsCourants, photosCourantes } from './albums.js?v=202612030950';
+import { projetsCourants, carteProjet, STATUTS, lienProjet } from './projets.js?v=202612030950';
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = t => esc(t).replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
@@ -52,7 +52,7 @@ function rendre() {
   }
 
   // ---------- Chiffres
-  const chiffres = [stat(livres.length, livres.length > 1 ? 'Romans' : 'Roman'), stat(realisations.length, 'Projets numériques'), stat(nbPhotos(), 'Photographies'), stat(4, 'Univers créatifs')].join('');
+  const chiffres = [stat(livres.length, livres.length > 1 ? 'Romans' : 'Roman'), stat(realisations.length, 'Projets numériques'), stat(nbPhotos(), 'Photographies'), stat(albumsCourants().length, albumsCourants().length > 1 ? 'Albums photo' : 'Album photo')].join('');
   if ($('home-stats')) $('home-stats').innerHTML = chiffres;
   if ($('apropos-stats')) $('apropos-stats').innerHTML = chiffres;
   if ($('livres-stats')) {

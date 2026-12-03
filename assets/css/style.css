@@ -335,3 +335,13 @@ h2.eyebrow{margin:0}
 @media(max-width:600px){.album-grille .shot figcaption{display:none}}
 .album-infos dd a{border-bottom:1px solid var(--gold)}.album-infos dd a small{font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-left:4px}
 .project-liens{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.project-liens .btn{margin-top:0}
+
+/* ================================================================ Retouches « fait main » */
+/* Flèches gardées seulement pour les liens qui sortent du site (↗) et les téléchargements */
+.btn:not([href^="http"]):not([href^="mailto"]):not([download]) > span:not([data-cms]):last-child{display:none}
+/* Fiche livre : le numéro de section suffit, sans surtitre */
+.bk-head .eyebrow{display:none}
+/* Portrait de la page À propos */
+.photo-moi{margin:0;display:flex;flex-direction:column;background:none;padding:0}
+.photo-moi img{min-height:0;aspect-ratio:5/4;height:auto;filter:none}
+.photo-moi figcaption{font:italic 15px/1.45 var(--serif);color:var(--muted);padding:12px 2px 0;max-width:420px}

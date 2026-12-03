@@ -174,6 +174,15 @@ for (const p of [...pages, p404]) {
 await fs.cp(path.join(RACINE, 'assets'), path.join(SORTIE, 'assets'), { recursive: true });
 await fs.copyFile(path.join(RACINE, 'firebase-config.js'), path.join(SORTIE, 'firebase-config.js'));
 await fs.writeFile(path.join(SORTIE, '.nojekyll'), '');
+// Date de mise à jour (pied de page) et icônes attendues à la racine
+const dateMaj = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
+for (const f of await fs.readdir(SORTIE, { recursive: true })) {
+  if (!f.endsWith('.html')) continue;
+  const chemin = path.join(SORTIE, f);
+  await fs.writeFile(chemin, (await fs.readFile(chemin, 'utf8')).replace('<span data-maj>—</span>', `<span data-maj>${dateMaj}</span>`));
+}
+try { await fs.copyFile(path.join(RACINE, 'assets/img/favicon.ico'), path.join(SORTIE, 'favicon.ico')); } catch (e) {}
+await fs.writeFile(path.join(SORTIE, 'site.webmanifest'), JSON.stringify({ name: 'KMAUGER. — Kéliann Mauger', short_name: 'KMAUGER.', start_url: './', display: 'browser', background_color: '#f6f5f1', theme_color: '#f6f5f1', icons: [{ src: 'assets/img/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }] }, null, 2));
 const aujourdhui = new Date().toISOString().slice(0, 10);
 await fs.writeFile(path.join(SORTIE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p.indexer).map(p => `  <url><loc>${p.url}</loc><lastmod>${aujourdhui}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 await fs.writeFile(path.join(SORTIE, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${URL_SITE}sitemap.xml\n`);
