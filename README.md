@@ -20,7 +20,7 @@ assets/css/style.css    Styles
 assets/js/main.js       Navigation, menu mobile, filtres et visionneuse de la galerie
 assets/js/cms.js        Chargement du contenu géré
 assets/img/             Logo, favicon, icône Apple
-assets/telechargements/ APK Android téléchargeables depuis le site (MARGE, Mijote)
+assets/telechargements/ Fichiers téléchargeables : APK Android (MARGE, Mijote), logiciel Windows (Arpent_Windows_x64.zip)
 .nojekyll               Sert les fichiers tels quels sur GitHub Pages
 ```
 
@@ -57,8 +57,9 @@ C'est tout : la publication suivante utilise automatiquement `https://kmauger.co
 canoniques, le sitemap et les images de partage, et les anciennes adresses `kmauger18.github.io/kmauger/…`
 redirigent vers le domaine.
 
-## Mettre à jour un APK
+## Mettre à jour un APK ou Arpent
 
-Remplacer le fichier dans `assets/telechargements/` en gardant le même nom (`MARGE.apk`, `Mijote.apk`),
+Remplacer le fichier dans `assets/telechargements/` en gardant le même nom (`MARGE.apk`, `Mijote.apk`, `Arpent_Windows_x64.zip`),
+puis, pour Arpent, mettre à jour le numéro de version dans le libellé du bouton (`assets/js/projets.js`),
 puis changer le numéro `?v=` dans `outils/modele.html`, `assets/js/cms.js` et `assets/js/enrichi.js` si du code a changé.
 Dans l'espace de gestion, le lien d'un APK hébergé ici s'écrit `assets/telechargements/<fichier>.apk`.

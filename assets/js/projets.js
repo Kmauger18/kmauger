@@ -2,7 +2,7 @@
 // et fiche d'un projet (projets/<catégorie>/<projet>/). cms.js remplace ces données par celles de la base.
 
 const IMG = 'assets/img/projets/';
-// APK hébergés sur le site lui-même (même adresse que les pages : téléchargement direct et fiable)
+// APK et archives hébergés sur le site lui-même (même adresse que les pages : téléchargement direct et fiable)
 export const TELECHARGEMENTS = 'assets/telechargements/';
 export const CATEGORIES_ORIGINE = [
   { id: 'sites', titre: 'Sites web', description: 'Design, développement et expériences web.', image: IMG + 'cat-sites.webp', visible: true, ordre: 1 },
@@ -57,6 +57,15 @@ export const REALISATIONS_ORIGINE = [
     plateforme: 'Android', technologies: 'HTML, CSS, JavaScript, IndexedDB, Capacitor',
     lien: TELECHARGEMENTS + 'MARGE.apk', libelleLien: 'Télécharger l’APK Android',
     image: IMG + 'marge-cover.jpg', captures: [IMG + 'marge-1.jpg', IMG + 'marge-2.jpg', IMG + 'marge-3.jpg', IMG + 'marge-4.jpg', IMG + 'marge-5.jpg'], visible: true, ordre: 2,
+  },
+  {
+    titre: 'Arpent', categorie: 'applications', statut: 'beta', annee: '2026',
+    accroche: 'Le logiciel Windows gratuit pour ouvrir, nettoyer et transformer en vraies surfaces les nuages de points des scanners laser.',
+    description: 'Arpent est né sur le terrain : relever un bâtiment ou un chantier au scanner laser produit des millions de points qu’il faut ensuite ouvrir, nettoyer et exploiter, souvent avec des logiciels lourds et coûteux. Arpent lit directement les formats des scanners, y compris les projets Autodesk ReCap (.rcp et .rcs) sans avoir ReCap, les fichiers E57, LAS/LAZ, PTX, PLY ou XYZ, et affiche des dizaines de millions de points avec fluidité.\n\nLe nettoyage tient en un clic : Arpent repère le bruit, les points isolés, les points trop lointains et même les passants ou les véhicules qui ont traversé le relevé, en croisant les différentes stations de scan. On vérifie l’aperçu en orange, on supprime, et la gomme permet les retouches à la main sans traverser les murs.\n\nLe nuage nettoyé devient ensuite un vrai maillage : des surfaces continues texturées par les photos des stations, exportables en OBJ pour Blender, SketchUp, 3ds Max ou Navisworks. Une vue photo permet aussi de se placer à chaque station pour voir et mesurer directement sur l’image. Tout s’enregistre dans un seul fichier projet .arpent.',
+    points: 'Ouvre les projets ReCap (.rcp, .rcs) sans Autodesk ReCap\nE57, LAS, LAZ, PTX, PLY, PCD, OBJ, PTS, XYZ, TXT, CSV\nNettoyage automatique : bruit, isolés, passants, points lointains\nGomme et sélections qui ne traversent pas les murs\nSurfaces texturées par les photos des scans, export OBJ\nVue photo depuis chaque station, avec mesures sur l’image\nMesures de distances et coordonnées, boîte de coupe, export LAS\nProjets .arpent : tout le travail dans un seul fichier',
+    plateforme: 'Windows 10 et 11 (64 bits)', technologies: 'C++20, OpenGL 4.6, Dear ImGui',
+    lien: TELECHARGEMENTS + 'Arpent_Windows_x64.zip', libelleLien: 'Télécharger pour Windows (v0.5.0 · 9 Mo)',
+    image: IMG + 'arpent-cover.jpg', captures: [IMG + 'arpent-1.jpg', IMG + 'arpent-2.jpg', IMG + 'arpent-3.jpg', IMG + 'arpent-4.jpg', IMG + 'arpent-5.jpg'], visible: true, ordre: 3,
   },
   {
     titre: 'PitWall', categorie: 'applications', statut: 'beta', annee: '2026',
@@ -124,8 +133,9 @@ export function completerProjets(cats, reals, majContenu = 0) {
     if (cle.points && !/historique/i.test(cle.points)) cle.points = cle.points.replace(/^([^\n]*\n?)/, '$1Historique de l’activité par mois ou par période\n').replace(/\n\n/g, '\n');
     if (cle.description && !/historique complet/i.test(cle.description)) cle.description = cle.description.replace('tableau de bord du chiffre d’affaires et des pièces.', 'tableau de bord du chiffre d’affaires et des pièces, et un historique complet de l’activité, mois par mois ou sur la période de son choix.');
   }
-  // MARGE : affiché tant que l'espace de gestion ne l'a pas enregistré dans la base
+  // MARGE et Arpent : affichés tant que l'espace de gestion ne les a pas enregistrés dans la base
   ajouterOrigine(cats, out, 'MARGE');
+  ajouterOrigine(cats, out, 'Arpent');
   if ((Number(majContenu) || 0) >= 4) return out.sort((a, b) => (Number(a.ordre) || 0) - (Number(b.ordre) || 0));
   ajouterOrigine(cats, out, 'Scriptorium');
   const mij = origine('Mijote'), x = out.find(r => norm(r.titre) === 'mijote');
@@ -198,8 +208,9 @@ function rendreProjet() {
   const c = categories.find(x => x.id === r.categorie);
   document.title = r.titre + ' — KMAUGER.';
   const lien = lienSur(r.lien), lien2 = lienSur(r.lien2);
-  const estApk = u => /\.apk(\?|$)/i.test(u);
-  const dl = u => estApk(u) ? (u.startsWith(TELECHARGEMENTS) ? ` download="${esc(u.split('/').pop())}"` : '') + ' type="application/vnd.android.package-archive"' : ' target="_blank" rel="noopener"';
+  // Fichiers à télécharger (APK Android, archive Windows) : flèche ↓ et téléchargement direct
+  const estApk = u => /\.(apk|zip)(\?|$)/i.test(u);
+  const dl = u => estApk(u) ? (u.startsWith(TELECHARGEMENTS) ? ` download="${esc(u.split('/').pop())}"` : '') + (/\.apk(\?|$)/i.test(u) ? ' type="application/vnd.android.package-archive"' : ' type="application/zip"') : ' target="_blank" rel="noopener"';
   const captures = (r.captures || []).filter(Boolean);
   const points = String(r.points || '').split('\n').map(s => s.trim()).filter(Boolean);
   const infos = [['Catégorie', c?.titre], ['Plateforme', r.plateforme], ['Technologies', r.technologies], ['Année', r.annee], ['Statut', STATUTS_PROJET[r.statut]]].filter(([, v]) => v);

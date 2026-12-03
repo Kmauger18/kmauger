@@ -153,7 +153,7 @@ for (const r of realisations) {
     route: `projets/${c.slug}/${r.slug}`, id: 'projet', type: 'article',
     titre: `${r.titre} — ${c.titre} — KMAUGER.`, description: court(r.accroche || r.description),
     image: absolu(r.image),
-    jsonld: { '@type': c.id === 'applications' || /android|ios|application/i.test(r.plateforme || '') ? 'SoftwareApplication' : 'CreativeWork', name: r.titre, author: PERSONNE, creator: PERSONNE, description: court(r.description, 300), image: absolu(r.image) || undefined, url: URL_SITE + `projets/${c.slug}/${r.slug}/`, operatingSystem: /android/i.test(r.plateforme || '') ? 'Android' : undefined, applicationCategory: c.id === 'applications' ? 'UtilitiesApplication' : undefined, offers: c.id === 'applications' ? { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } : undefined },
+    jsonld: { '@type': c.id === 'applications' || /android|ios|application/i.test(r.plateforme || '') ? 'SoftwareApplication' : 'CreativeWork', name: r.titre, author: PERSONNE, creator: PERSONNE, description: court(r.description, 300), image: absolu(r.image) || undefined, url: URL_SITE + `projets/${c.slug}/${r.slug}/`, operatingSystem: /android/i.test(r.plateforme || '') ? 'Android' : /windows/i.test(r.plateforme || '') ? 'Windows' : undefined, applicationCategory: c.id === 'applications' ? 'UtilitiesApplication' : undefined, offers: c.id === 'applications' ? { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } : undefined },
   }));
 }
 
